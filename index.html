@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YATO'S PLAYGROUND</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --neon-cyan: #00ffff;
+        --neon-pink: #ff00ff;
+        --deep-space: #050510;
+        --panel-bg: rgba(12, 10, 42, 0.75);
+      }
+
+      body {
+        font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+        background-color: var(--deep-space);
+        color: #e2e8f0;
+        overflow-x: hidden;
+      }
+
+      /* Neural Materialization Effect */
+      @keyframes neural-reveal {
+        0% { clip-path: inset(50% 0 50% 0); opacity: 0; transform: scale(0.98); }
+        100% { clip-path: inset(0 0 0 0); opacity: 1; transform: scale(1); }
+      }
+      .animate-neural-reveal {
+        animation: neural-reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Global Terminal Background Effect */
+      .terminal-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+        opacity: 0.1;
+        font-family: 'Press Start 2P', monospace;
+        font-size: 8px;
+        line-height: 1.5;
+        overflow: hidden;
+        color: var(--neon-cyan);
+      }
+
+      .body-holodeck-bg {
+        background-image: 
+          radial-gradient(ellipse 80% 80% at 50% 120%, rgba(236, 72, 153, 0.15), transparent),
+          radial-gradient(ellipse 60% 60% at 50% -20%, rgba(34, 211, 238, 0.2), transparent),
+          linear-gradient(rgba(103, 232, 249, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(103, 232, 249, 0.03) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        animation: animate-holodeck-bg 60s linear infinite;
+      }
+
+      @keyframes animate-holodeck-bg {
+        0% { background-position: 0% 0%, 0% 0%, 0 0, 0 0; }
+        100% { background-position: 0% 0%, 0% 0%, 400px 400px, 400px 400px; }
+      }
+      
+      /* Global Scanline Overlay */
+      body::after {
+        content: " ";
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+        z-index: 9999;
+        background-size: 100% 4px, 4px 100%;
+        pointer-events: none;
+        opacity: 0.3;
+      }
+
+      .holo-panel {
+        background-color: var(--panel-bg);
+        border: 1px solid rgba(0, 255, 255, 0.3);
+        border-radius: 1rem;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 0 40px rgba(0, 255, 255, 0.1), inset 0 0 20px rgba(236, 72, 153, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .y2k-generate-button {
+        background: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #06b6d4 100%);
+        background-size: 200% 200%;
+        animation: gradient-shift 5s ease infinite;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 25px rgba(236, 72, 153, 0.5);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      @keyframes gradient-shift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Neural Sync Reveal for Images */
+      @keyframes neural-sync-reveal {
+        0% { filter: contrast(200%) brightness(300%) blur(10px); transform: scale(1.1); opacity: 0; }
+        15% { filter: contrast(200%) brightness(300%) blur(0); opacity: 1; }
+        30% { filter: hue-rotate(90deg); }
+        100% { filter: none; transform: scale(1); opacity: 1; }
+      }
+      .neural-sync-active {
+        animation: neural-sync-reveal 0.8s ease-out forwards;
+      }
+
+      /* Data Scan Animation */
+      .ai-scan-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: var(--neon-cyan);
+        box-shadow: 0 0 15px var(--neon-cyan);
+        z-index: 10;
+        animation: scan-move 2s ease-in-out infinite;
+      }
+
+      @keyframes scan-move {
+        0% { top: 0; opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+
+      .breathing-glow {
+        animation: breathing 3s ease-in-out infinite;
+      }
+      @keyframes breathing {
+        0%, 100% { filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.4)); opacity: 0.8; }
+        50% { filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.8)); opacity: 1; }
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Kantumruy+Pro:wght@400;700&family=Special+Elite&family=Press+Start+2P&display=swap" rel="stylesheet">
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0"
+  }
+}
+</script>
+</head>
+<body class="dark:text-gray-200 text-gray-200 antialiased body-holodeck-bg">
+    <div class="terminal-bg" id="terminal-overlay"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
